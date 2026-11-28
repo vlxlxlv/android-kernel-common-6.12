@@ -660,13 +660,13 @@ static int ffs_ep0_open(struct inode *inode, struct file *file)
 	if (ret < 0)
 		return ret;
 
-	ffs_data_opened(ffs);
 	if (ffs->state == FFS_CLOSING) {
-		ffs_data_closed(ffs);
 		mutex_unlock(&ffs->mutex);
 		return -EBUSY;
 	}
 	mutex_unlock(&ffs->mutex);
+
+	ffs_data_opened(ffs);
 	file->private_data = ffs;
 
 	return stream_open(inode, file);
