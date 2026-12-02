@@ -95,7 +95,6 @@ static int ashmem_mmap(struct file *file, struct vm_area_struct *vma)
 		}
 		asma->file = vmfile;
 	}
-	get_file(asma->file);
 	vma_set_file(vma, asma->file);
 	ret = call_mmap(asma->file, vma);
 out:
